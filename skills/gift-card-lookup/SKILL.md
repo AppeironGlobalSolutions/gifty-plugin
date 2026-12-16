@@ -10,14 +10,16 @@ Answer in the user's language. Amounts come in minor units (`amount_minor`): div
 ## Find it
 
 1. With a Gifty ID (`gift_...`), call `get_gift`.
-2. With a code the customer holds, call `get_gift_balance` with `code`. Do not repeat the code back in full: refer to it by its last 4 characters.
-3. Otherwise call `search_gifts` with the filters you have: status, date range, source or `external_reference` (for example the store order number). If several match, list them briefly (date, amount, status) and ask which one.
+2. With a code the customer holds, call `get_gift_balance` with `code`. It returns the gift ID, status, balance, currency and expiry. For the original and redeemed amounts, call `get_gift` with that ID. Do not repeat the code back in full: refer to it by its last 4 characters.
+3. Otherwise call `search_gifts`. It filters only by one `status`, a creation date range (`created_gte`, `created_lte`), `source` or `external_reference` (for example the store order number). If several match, list them briefly (date, amount, status) and ask which one.
 
-Gifty does not return recipient names, emails or codes in lookups. If the user needs them, point to the gift detail in https://app.gifty.lat.
+Valid statuses: `issued`, `sent`, `opened`, `partially_redeemed`, `redeemed`, `expired`, `voided`, `clawed_back`, `cancelled`. A gift that can still be used is `issued`, `sent`, `opened` or `partially_redeemed`. There is no "active" status: to find usable gifts, search by date range and keep those statuses, or search each status.
+
+Gifty does not search by recipient or buyer, and lookups never return names, emails or codes. If the user only has an email, ask for the order number, the gift ID or the code, or point them to the gift list in https://app.gifty.lat.
 
 ## Report it
 
-Give status, original amount, redeemed amount, balance, currency and expiry. Say plainly when a gift is expired, voided or fully redeemed.
+Give status, original amount, redeemed amount, balance, currency and expiry (from `get_gift`). Say plainly when a gift is expired, voided or fully redeemed.
 
 ## Resend it
 

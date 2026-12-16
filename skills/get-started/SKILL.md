@@ -19,7 +19,7 @@ Answer in the user's language. Gifty serves merchants in Spanish (Argentina and 
 Suggest two or three of these, matched to what the user said:
 
 - "How much did I sell in gift cards this month?" (reports, see the gift-card-report skill)
-- "Find the gift card for maria@example.com and tell me its balance." (lookups, see gift-card-lookup)
+- "Find the gift card for order 1234 and tell me its balance." (lookups, see gift-card-lookup)
 - "Send a $20,000 gift card to juan@example.com by email." (issuing, see issue-gift-cards)
 - "How is my Christmas campaign doing?" (campaign metrics)
 - "Resend the gift card that never arrived." (resend)

@@ -9,9 +9,9 @@ Answer in the user's language. Amounts come in minor units: divide by 100 and fo
 
 ## Steps
 
-1. Agree on the period. Default to the current month to date and say so. Dates are the store's local days.
-2. Call `get_metrics_summary` for the period: sales, issued, redeemed and outstanding balance.
-3. For redemption detail by channel (online or in store), call `get_redemption_metrics` (up to 366 days).
+1. Agree on the period. `get_metrics_summary` (sales, issued, redeemed and outstanding balance) only takes `current_month`, `last_month`, `last_30_days` or `all_time`. Use the one that matches the question and name it in the answer.
+2. For other dates (for example "from October 1 to 7"), only redemptions can be measured exactly: call `get_redemption_metrics` with those dates (store local days, up to 366 days), and say that sales and issuance are available only for the four periods above.
+3. For redemption detail by channel (online or in store), call `get_redemption_metrics`.
 4. If the user asks about campaigns, call `list_campaigns`, then `get_campaign_metrics` for the ones that matter.
 5. Some metrics depend on the store's plan. If a tool says a metric is not available on the plan, say so in one line and continue with the rest.
 
