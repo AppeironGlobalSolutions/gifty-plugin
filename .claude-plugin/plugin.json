@@ -1,0 +1,16 @@
+{
+  "name": "gifty",
+  "displayName": "Gifty",
+  "version": "1.0.0",
+  "description": "Gift cards for your online store. Check sales, balances and campaigns, find and resend gift cards, and issue new ones from a conversation, on your own Gifty store.",
+  "author": { "name": "Gifty", "url": "https://gifty.lat" },
+  "homepage": "https://gifty.lat",
+  "repository": "https://github.com/AppeironGlobalSolutions/gifty-plugin",
+  "license": "MIT",
+  "keywords": ["gift cards", "ecommerce", "tiendanube", "nuvemshop", "store credit", "retail"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://gifty.lat/en/developers",
+  "supportUrl": "https://docs.gifty.lat",
+  "privacyPolicyUrl": "https://gifty.lat/en/legal/privacy",
+  "termsOfServiceUrl": "https://gifty.lat/en/legal/terms"
+}
